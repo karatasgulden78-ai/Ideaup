@@ -1,0 +1,18 @@
+IDEAUP - TELEFONDA KOLAY DOSYA PAKETI
+
+Bu ZIP'in içindeki dosyalar:
+- server.js
+- package.json
+- README.md
+- env-example.txt
+- gitignore-example.txt
+- public/index.html
+
+ÖNEMLİ:
+env-example.txt ve gitignore-example.txt örnek/açıklama dosyalarıdır.
+Gerçek API anahtarını bu dosyalara yazıp GitHub'a yüklemeyin.
+Gemini API anahtarını daha sonra yayınlama hizmetinin Environment Variables / Secrets bölümüne ekleyeceğiz.
+API anahtarınızı bu sohbete veya GitHub'a göndermeyin.
+
+GitHub'a yüklerken server.js, package.json, README.md, env-example.txt,
+gitignore-example.txt dosyalarını ve public klasörünü yükleyin.
