@@ -43,16 +43,13 @@ footer{text-align:center;color:#8a93a7;font-size:12px;padding:10px 0 35px}
 <div class="box wide"><h3>🗺️ Uygulanabilir ilk adımlar</h3><ol class="steps" id="roadmap"></ol></div>
 <div class="box wide"><h3>⚠️ Başlamadan önce dikkat</h3><p id="risk"></p></div>
 </div>
-<div class="note">Bu sürüm arayüz ve akış prototipidir. Henüz gerçek bir yapay zekâ servisine bağlı değildir; gösterilen plan ilk taslak niteliğindedir. Gerçek, fikre özel analiz için güvenli sunucu taraflı AI bağlantısını bir sonraki aşamada kuracağız.</div>
+<div class="note">IdeaUp, fikrini uygulanabilir adımlara dönüştürmene yardımcı olur.</div>
 </section>
 <footer>IdeaUp · Fikrini düşünme. Gerçekleştir.</footer>
 </div>
 <script>
-
 let mode = 'evaluate';
-
-const API_URL = 'https://fec12820-ideaup.karatasgulden78.workers.dev';
-
+const API_URL = 'https://ideaup.karatasgulden78.workers.dev';
 document.querySelectorAll('.choice').forEach(b => {
   b.addEventListener('click', () => {
     document.querySelectorAll('.choice').forEach(x => x.classList.remove('active'));
@@ -60,64 +57,45 @@ document.querySelectorAll('.choice').forEach(b => {
     mode = b.dataset.mode;
   });
 });
-
 function addItems(id, items) {
   const list = document.getElementById(id);
   list.replaceChildren();
-
   items.forEach(item => {
     const li = document.createElement('li');
     li.textContent = item;
     list.appendChild(li);
   });
 }
-
 document.getElementById('go').addEventListener('click', async () => {
   const idea = document.getElementById('idea').value.trim();
   const button = document.getElementById('go');
-
   if (idea.length < 12) {
     alert('Fikrini biraz daha anlatır mısın?');
     return;
   }
-
   button.disabled = true;
   button.textContent = '✨ Yapay zekâ fikrini analiz ediyor...';
-
   try {
     const response = await fetch(API_URL, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
+      headers: {'Content-Type': 'application/json'},
       body: JSON.stringify({ idea, mode })
     });
-
     const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.error || 'Analiz yapılamadı.');
-    }
-
+    if (!response.ok) throw new Error(data.error || 'Analiz yapılamadı.');
     const r = data.result;
-
     document.getElementById('resultTitle').textContent = r.title;
     document.getElementById('resultLead').textContent = r.summary;
     document.getElementById('customer').textContent = r.customer;
     document.getElementById('value').textContent = r.value;
     document.getElementById('risk').textContent = r.risks;
-
     addItems('validate', r.validation);
     addItems('revenue', r.revenue);
     addItems('roadmap', r.roadmap);
-
-    document.querySelector('.note').textContent =
-      '🚀 Bugünkü ilk adımın: ' + r.firstAction;
-
+    document.querySelector('.note').textContent = '🚀 Bugünkü ilk adımın: ' + r.firstAction;
     const result = document.getElementById('result');
     result.style.display = 'block';
     result.scrollIntoView({ behavior: 'smooth' });
-
   } catch (error) {
     alert(error.message || 'Bağlantı kurulamadı. Tekrar dene.');
   } finally {
