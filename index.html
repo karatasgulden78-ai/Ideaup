@@ -48,36 +48,81 @@ footer{text-align:center;color:#8a93a7;font-size:12px;padding:10px 0 35px}
 <footer>IdeaUp · Fikrini düşünme. Gerçekleştir.</footer>
 </div>
 <script>
-let mode='evaluate';
-document.querySelectorAll('.choice').forEach(b=>b.addEventListener('click',()=>{
- document.querySelectorAll('.choice').forEach(x=>x.classList.remove('active'));b.classList.add('active');mode=b.dataset.mode;
-}));
-function addItems(id,items){document.getElementById(id).innerHTML=items.map(x=>'<li>'+x+'</li>').join('')}
-document.getElementById('go').addEventListener('click',()=>{
- const idea=document.getElementById('idea').value.trim();
- if(idea.length<12){alert('Fikrini biraz daha anlatır mısın? En az birkaç cümle yaz.');return}
- const words=idea.split(/\s+/).filter(Boolean), short=idea.length>230?idea.slice(0,230)+'…':idea;
- const titles={evaluate:'Fikir değerlendirme taslağın',plan:'İş planı taslağın',build:'Ürünü hayata geçirme taslağın',earn:'İlk gelir yol haritan'};
- const leads={
- evaluate:'Önce fikrin hangi gerçek ihtiyaca dayandığını doğrulayalım. Aşağıdaki başlıklar araştırman gereken ilk alanları gösteriyor.',
- plan:'Bir iş planını varsayımları test ederek kuracağız. İlk aşamada müşteri ve ödeme isteğini doğrulamak en önemlisi.',
- build:'Büyük ürünü hemen yapma. Önce en küçük faydalı sürümü belirle, kullanıcılarla dene ve yalnızca işe yarayan özellikleri geliştir.',
- earn:'İlk hedef büyük ölçek değil, ilk gerçek müşteridir. Önce küçük ve ölçülebilir bir teklif oluşturup ödeme isteğini test et.'
- };
- document.getElementById('resultTitle').textContent=titles[mode];
- document.getElementById('resultLead').textContent='Fikrinin özeti: “'+short+'” '+leads[mode];
- document.getElementById('customer').textContent='Bu çözümden en çok fayda görecek, sorunu bugün yaşayan dar bir kullanıcı grubuyla başla. Görüşmelerde bu kişilerin mevcut çözümünü ve sorunun ne sıklıkta yaşandığını öğren.';
- document.getElementById('value').textContent='Kullanıcıya hangi zaman, para veya emek tasarrufunu sağlayacağını tek cümlede anlat. Değer önerin ölçülebilir ve mevcut alternatiflerden farklı olmalı.';
- addItems('validate',['Bu sorun gerçekten yaşanıyor mu?','İnsanlar bugün bu sorunu nasıl çözüyor?','Çözüm için para veya zaman ayırmaya istekli mi?']);
- addItems('revenue',mode==='earn'?['İlk müşteriler için ücretli pilot veya hizmet paketi','Tek seferlik ödeme ya da işlem başına ücret','Talep kanıtlandıktan sonra abonelik veya premium seçenek']:['Tek seferlik satış veya proje ücreti','Abonelik / premium özellikler (tekrarlayan değer varsa)','Komisyon veya işletmelere satış (iş modeline uygunsa)']);
- const plans={
- evaluate:['Sorunu yaşayan 5–10 kişiyle görüş.','Mevcut alternatifleri ve rakipleri listele.','En önemli üç varsayımını yaz ve test et.','Basit bir tanıtım sayfası veya örnek akış hazırla.','Gelen ilgi ve geri bildirime göre devam kararını ver.'],
- plan:['Tek bir başlangıç müşteri grubunu seç.','Müşteri problemini ve çözüm vaadini netleştir.','Rakipleri, fiyatları ve farklılaşma fırsatını araştır.','Başlangıç maliyetlerini ve gerekli kaynakları çıkar.','Küçük bir pilotla ödeme isteğini ölç.'],
- build:['İlk sürümün çözeceği tek temel işi seç.','Ekranları veya hizmet adımlarını kâğıt üzerinde çiz.','Kod, no-code veya hizmet tabanlı en düşük maliyetli yolu seç.','Çalışan basit prototipi 5 kullanıcıya denet.','Geri bildirime göre geliştir; ikincil özellikleri ertele.'],
- earn:['Satabileceğin en küçük ve net teklifi oluştur.','İlk 20 potansiyel müşteriyi belirle.','Sorunlarını dinle; teklifini kişiye göre netleştir.','Ücretli deneme veya ön sipariş talep et.','Dönüşüm, maliyet ve müşteri memnuniyetini ölç.']
- };
- addItems('roadmap',plans[mode]);
- document.getElementById('risk').textContent='Henüz doğrulanmamış varsayımlara göre büyük harcama yapma. Pazar büyüklüğü, rakipler, maliyetler ve mevzuat bu prototipte araştırılmış değildir; bunlar sonraki gerçek analiz aşamasında kaynaklarla kontrol edilmelidir.';
- const result=document.getElementById('result');result.style.display='block';result.scrollIntoView({behavior:'smooth'});
+
+let mode = 'evaluate';
+
+const API_URL = 'https://ideaup.karatasgulden78.workers.dev';
+
+document.querySelectorAll('.choice').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('.choice').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    mode = b.dataset.mode;
+  });
+});
+
+function addItems(id, items) {
+  const list = document.getElementById(id);
+  list.replaceChildren();
+
+  items.forEach(item => {
+    const li = document.createElement('li');
+    li.textContent = item;
+    list.appendChild(li);
+  });
+}
+
+document.getElementById('go').addEventListener('click', async () => {
+  const idea = document.getElementById('idea').value.trim();
+  const button = document.getElementById('go');
+
+  if (idea.length < 12) {
+    alert('Fikrini biraz daha anlatır mısın?');
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = '✨ Yapay zekâ fikrini analiz ediyor...';
+
+  try {
+    const response = await fetch(API_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ idea, mode })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || 'Analiz yapılamadı.');
+    }
+
+    const r = data.result;
+
+    document.getElementById('resultTitle').textContent = r.title;
+    document.getElementById('resultLead').textContent = r.summary;
+    document.getElementById('customer').textContent = r.customer;
+    document.getElementById('value').textContent = r.value;
+    document.getElementById('risk').textContent = r.risks;
+
+    addItems('validate', r.validation);
+    addItems('revenue', r.revenue);
+    addItems('roadmap', r.roadmap);
+
+    document.querySelector('.note').textContent =
+      '🚀 Bugünkü ilk adımın: ' + r.firstAction;
+
+    const result = document.getElementById('result');
+    result.style.display = 'block';
+    result.scrollIntoView({ behavior: 'smooth' });
+
+  } catch (error) {
+    alert(error.message || 'Bağlantı kurulamadı. Tekrar dene.');
+  } finally {
+    button.disabled = false;
+    button.textContent = '🚀 Yol haritamı oluştur';
+  }
 });
 </script></body></html>
