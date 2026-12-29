@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>IdeaUp — Fikrini düşünme. Gerçekleştir.</title>
+<title>IDE-UP — Fikrini düşünme. Gerçekleştir.</title>
 <style>
 :root{--ink:#17213b;--muted:#69748c;--line:#e5eaf4;--blue:#536dfe;--purple:#9457ed}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#f7f9ff,#eef3ff 55%,#fcf8ff);font-family:Inter,system-ui,Arial;color:var(--ink)}
@@ -18,8 +18,8 @@ footer{text-align:center;color:#8a93a7;font-size:12px;padding:10px 0 35px}
 @media(max-width:650px){.choices,.cards{grid-template-columns:1fr}.wide{grid-column:auto}.row{align-items:stretch;flex-direction:column}.primary{width:100%}.hero{padding-top:30px}}
 </style></head>
 <body><div class="wrap">
-<header><div class="logo">IDEA<span>UP</span></div><div class="tag">Fikrini düşünme. Gerçekleştir.</div></header>
-<section class="hero"><h1>Fikrini düşünme.<br><span>Gerçekleştir.</span></h1><p>Bir düşünceyle başla. IdeaUp, onu hedefi, iş modeli, yapılacak işleri ve ilk adımları belli bir projeye dönüştürmene yardım etsin.</p></section>
+<header><div class="logo">IDE-UP</div><div class="tag">Fikrini düşünme. Gerçekleştir.</div></header>
+<section class="hero"><h1>Fikrini düşünme.<br><span>Gerçekleştir.</span></h1><p>Bir düşünceyle başla. IDE-UP, onu hedefi, iş modeli, yapılacak işleri ve ilk adımları belli bir projeye dönüştürmene yardım etsin.</p></section>
 <section class="panel">
 <label for="idea">💡 Fikrini anlat</label>
 <textarea id="idea" placeholder="Örn. Küçük üreticilerin ürünlerini mahallelerindeki müşterilere doğrudan satabilecekleri bir platform kurmak istiyorum."></textarea>
@@ -31,7 +31,7 @@ footer{text-align:center;color:#8a93a7;font-size:12px;padding:10px 0 35px}
 <button class="choice" data-mode="build"><strong>🛠️ Ürünü hayata geçirmek</strong><span>Özellikler, araçlar ve geliştirme adımları</span></button>
 <button class="choice" data-mode="earn"><strong>💰 Para kazanmaya başlamak</strong><span>İlk müşteriler ve gelir modeli</span></button>
 </div>
-<div class="row"><span class="small">IdeaUp yolculuğuna hazır.</span><button class="primary" id="go">🚀 Yol haritamı oluştur</button></div>
+<div class="row"><span class="small">IDE-UP yolculuğuna hazır.</span><button class="primary" id="go">🚀 Yol haritamı oluştur</button></div>
 </section>
 <section class="result" id="result">
 <h2 id="resultTitle">Fikrinden ilk yol haritana</h2><p class="lead" id="resultLead"></p>
@@ -43,9 +43,9 @@ footer{text-align:center;color:#8a93a7;font-size:12px;padding:10px 0 35px}
 <div class="box wide"><h3>🗺️ Uygulanabilir ilk adımlar</h3><ol class="steps" id="roadmap"></ol></div>
 <div class="box wide"><h3>⚠️ Başlamadan önce dikkat</h3><p id="risk"></p></div>
 </div>
-<div class="note">IdeaUp, fikrini uygulanabilir adımlara dönüştürmene yardımcı olur.</div>
+<div class="note">IDE-UP, fikrini uygulanabilir adımlara dönüştürmene yardımcı olur.</div>
 </section>
-<footer>IdeaUp · Fikrini düşünme. Gerçekleştir.</footer>
+<footer>IDE-UP · Fikrini düşünme. Gerçekleştir.</footer>
 </div>
 <script>
 let mode = 'evaluate';
