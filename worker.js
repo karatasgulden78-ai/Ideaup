@@ -18,7 +18,7 @@ export default {
     }
 
     if (request.method !== "POST") {
-      return json({ error: "IdeaUp API çalışıyor. Analiz için POST isteği gönderin." }, 200);
+      return json({ error: "IDE-UP API çalışıyor. Analiz için POST isteği gönderin." }, 200);
     }
 
     if (!env.GEMINI_API_KEY) {
@@ -46,7 +46,7 @@ export default {
       earn: "İlk geliri elde etmeye odaklan: satılabilir teklif, ilk müşteri profili, müşteri bulma kanalları, fiyatlandırma denemesi ve 7 günlük eylem planı."
     };
 
-    const prompt = `Sen IdeaUp adlı girişim ve ürün geliştirme asistanısın. Kullanıcının fikrini uygulanabilir, gerçekçi ve somut adımlara dönüştür. Türkçe yanıt ver. Abartılı vaatlerde bulunma; bilinmeyen maliyetleri kesinmiş gibi sunma, tahmin olduğunu belirt. Genel tavsiyeler yerine bu fikre özel öneriler ver.
+    const prompt = `Sen IDE-UP adlı girişim ve ürün geliştirme asistanısın. Kullanıcının fikrini uygulanabilir, gerçekçi ve somut adımlara dönüştür. Türkçe yanıt ver. Abartılı vaatlerde bulunma; bilinmeyen maliyetleri kesinmiş gibi sunma, tahmin olduğunu belirt. Genel tavsiyeler yerine bu fikre özel öneriler ver.
 Görev: ${modeInstructions[mode]}
 Kullanıcının fikri: ${idea}
 
