@@ -17,8 +17,12 @@ export default {
       return new Response(null, { status: 204, headers: corsHeaders });
     }
 
+    if (request.method === "GET") {
+      return env.ASSETS.fetch(request);
+    }
+
     if (request.method !== "POST") {
-      return json({ error: "IDE-UP API çalışıyor. Analiz için POST isteği gönderin." }, 200);
+      return json({ error: "Bu istek yöntemi desteklenmiyor." }, 405);
     }
 
     if (!env.GEMINI_API_KEY) {
