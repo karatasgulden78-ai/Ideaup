@@ -104,6 +104,7 @@ ${idea}`;
         return json({ error: "AI servisine şu anda ulaşılamıyor. Biraz sonra tekrar dene." }, 502, allowedOrigin);
       }
       const payload = await response.json();
+      console.log("GEMINI YANITI:",JSON.stringify(payload));
       const raw = payload.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("") || "";
       let result;
       try { result = JSON.parse(raw); }
