@@ -1,0 +1,7 @@
+name = "ideaup"
+main = "worker.js"
+compatibility_date = "2026-12-30"
+workers_dev = true
+
+[vars]
+APP_NAME = "IDE-UP"
