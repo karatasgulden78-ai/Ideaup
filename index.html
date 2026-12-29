@@ -81,7 +81,17 @@ document.getElementById('go').addEventListener('click', async () => {
       headers: {'Content-Type': 'application/json'},
       body: JSON.stringify({ idea, mode })
     });
-    const data = await response.json();
+    const raw = await response.text();
+
+let data;
+
+try {
+  data = JSON.parse(raw);
+} catch {
+  throw new Error(
+    'Sunucudan geçerli yanıt alınamadı. Cloudflare API bağlantısını kontrol et.'
+  );
+}
     if (!response.ok) throw new Error(data.error || 'Analiz yapılamadı.');
     const r = data.result;
     document.getElementById('resultTitle').textContent = r.title;
