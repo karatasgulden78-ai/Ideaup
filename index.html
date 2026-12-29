@@ -88,8 +88,9 @@ let data;
 try {
   data = JSON.parse(raw);
 } catch {
+  const preview = (raw || '').replace(/\s+/g, ' ').slice(0, 180);
   throw new Error(
-    'Sunucudan geçerli yanıt alınamadı. Cloudflare API bağlantısını kontrol et.'
+    'Sunucu JSON yerine geçersiz yanıt verdi (HTTP ' + response.status + '). Yanıt: ' + (preview || '[boş yanıt]')
   );
 }
     if (!response.ok) throw new Error(data.error || 'Analiz yapılamadı.');
